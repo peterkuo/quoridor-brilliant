@@ -1,8 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
-import { extname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { extname } from 'node:path';
 import { isAllowedPreviewFile } from './preview.mjs';
 
 const types = {
@@ -66,7 +65,7 @@ async function runBrowserSmoke() {
   await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
   const { port } = server.address();
   const url = `http://127.0.0.1:${port}/`;
-  const offlineUrl = pathToFileURL(resolve(new URL('../offline.html', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))).href;
+  const offlineUrl = new URL('../offline.html', import.meta.url).href;
   const browser = await playwright.chromium.launch();
   const failures = [];
   const viewports = [
