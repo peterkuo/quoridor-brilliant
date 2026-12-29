@@ -85,6 +85,7 @@
   }
   let resignConfirmUntil = 0;
 
+  let entryLang = null;
   const state = {
     lang: 'auto',
     resolvedLang: 'en',
@@ -403,7 +404,9 @@
 
   // Language & i18n
   function applyLanguage() {
-    if (state.lang === 'auto') {
+    if (entryLang) {
+      state.resolvedLang = entryLang;
+    } else if (state.lang === 'auto') {
       state.resolvedLang = detectLanguage(navigator.languages || [navigator.language || 'en'], navigator.language);
     } else if (messages[state.lang]) {
       state.resolvedLang = state.lang;
@@ -433,7 +436,7 @@
         opt.textContent = dict.name || code;
         langSel.appendChild(opt);
       }
-      langSel.value = state.lang;
+      langSel.value = entryLang || state.lang;
     }
 
     // Populate curated brilliant setups & sync brilliant controls
@@ -1816,6 +1819,7 @@
   // Event bindings
   function bindEvents() {
     $('language').addEventListener('change', ev => {
+      entryLang = null;
       state.lang = ev.target.value;
       savePreferences();
       applyLanguage();
@@ -2266,6 +2270,7 @@
     // Error recovery escape hatch buttons (safe for fixed offline HTML)
     $('errResetBtn').addEventListener('click', () => {
       clearSavedPreferences();
+      entryLang = null;
       state.lang = 'auto';
       state.theme = 'wood';
       state.level = 4;
@@ -2325,7 +2330,7 @@
     applyBgTheme(state.bgTheme, state.bgCustom);
     const params = new URLSearchParams(location.search);
     const qLang = params.get('lang');
-    if (qLang && messages[qLang]) state.lang = qLang;
+    if (qLang && Object.hasOwn(messages, qLang)) entryLang = qLang;
 
     bindEvents();
     applyLanguage();

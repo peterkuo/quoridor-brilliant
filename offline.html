@@ -1863,7 +1863,7 @@ SOFTWARE.</pre></details></p>
   </dialog>
 
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -5701,6 +5701,25 @@ function detectLanguage(list, fallback) {
   if (messages[base]) return base;
   return 'en';
 }
+
+// Short play labels after the base and game-specific locale layers.
+for (const [lang, labels] of Object.entries({
+  "ja": {"noMovesYet":"まだ指し手はありません","moveHistory":"棋譜","level1":"1 · 入門","level2":"2 · 初級","level3":"3 · 中級","level4":"4 · 上級","level5":"5 · エキスパート","level6":"6 · グランドマスター","evalDeep":"深読み","evalFast":"高速","setupWallH":"横の壁","setupWallV":"縦の壁","playerW":"先手 (→ 9)","playerB":"後手 (→ 1)","sideFirst":"先手","sideSecond":"後手","modeAi":"AI対戦","evalBest":"最善手: {move}","evalOppNote":"予測 · 対レベル {lv}","evalPaths":"最短経路 — 先手: {w} · 後手: {b}"},
+  "ko": {"noMovesYet":"아직 둔 수가 없습니다","moveHistory":"기보","level1":"1 · 입문","level2":"2 · 초급","level3":"3 · 중급","level4":"4 · 고급","level5":"5 · 전문가","level6":"6 · 그랜드마스터","evalDeep":"깊음","evalFast":"빠름","evalModeOff":"표준","evalModePrefer":"!! 묘수 우선","evalModeActive":"◇ 적극적 준비","evalModeRomantic":"⚠ 모험","setupWallH":"가로 벽","setupWallV":"세로 벽","playerW":"선수 (→ 9)","playerB":"후수 (→ 1)","turnW":"선수 차례","turnB":"후수 차례","sideFirst":"선수","sideSecond":"후수","modeAi":"컴퓨터 대전","badgeAi":"컴퓨터 대전","evalBest":"최선수: {move}","evalOppNote":"예측 · 상대 레벨 {lv}","evalPaths":"최단 경로 — 선수: {w} · 후수: {b}"},
+  "es": {"undo":"Deshacer","forward":"Avanzar","swapSides":"Cambiar","evaluate":"Evaluar","noMovesYet":"Sin jugadas","moveHistory":"Historial","level1":"1 · Principiante","level2":"2 · Fácil","level3":"3 · Medio","level4":"4 · Avanzado","level5":"5 · Experto","level6":"6 · Gran Maestro","evalDeep":"Profundo","evalFast":"Rápido","evalModeOff":"Normal","evalModePrefer":"!! Preferir brillantes","evalModeActive":"◇ Preparar ataque","evalModeRomantic":"⚠ Arriesgar","wallHoriz":"Muro horiz.","wallVert":"Muro vert.","setupWallH":"Muro horiz.","setupWallV":"Muro vert.","playerW":"Primero (→ 9)","playerB":"Segundo (→ 1)","turnW":"Turno del primero","turnB":"Turno del segundo","sideFirst":"Primero","sideSecond":"Segundo","modes":"Modos","newGame":"Nueva","modeAi":"Contra IA","badgeAi":"Contra IA","evalBest":"Mejor jugada: {move}","evalOppNote":"Estimación · Contra nivel {lv}","evalPaths":"Caminos mínimos — Primero: {w} · Segundo: {b}"},
+  "pt": {"undo":"Desfazer","forward":"Avançar","swapSides":"Trocar","evaluate":"Avaliar","noMovesYet":"Sem lances","moveHistory":"Histórico","level1":"1 · Iniciante","level2":"2 · Fácil","level3":"3 · Médio","level4":"4 · Avançado","level5":"5 · Especialista","level6":"6 · Grande Mestre","evalDeep":"Profundo","evalFast":"Rápido","evalModeOff":"Padrão","evalModePrefer":"!! Preferir brilhantes","evalModeActive":"◇ Preparar ataque","evalModeRomantic":"⚠ Arriscar","wallHoriz":"Muro horiz.","wallVert":"Muro vert.","setupWallH":"Muro horiz.","setupWallV":"Muro vert.","playerW":"Primeiro (→ 9)","playerB":"Segundo (→ 1)","turnW":"Vez do primeiro","turnB":"Vez do segundo","sideFirst":"Primeiro","sideSecond":"Segundo","modes":"Modos","newGame":"Novo jogo","modeAi":"Contra IA","badgeAi":"Contra IA","evalBest":"Melhor lance: {move}","evalOppNote":"Estimativa · Contra nível {lv}","evalPaths":"Caminhos mínimos — Primeiro: {w} · Segundo: {b}"},
+  "fr": {"undo":"Annuler","forward":"Avancer","swapSides":"Inverser","evaluate":"Évaluer","noMovesYet":"Aucun coup joué","moveHistory":"Historique","level1":"1 · Débutant","level2":"2 · Facile","level3":"3 · Moyen","level4":"4 · Avancé","level5":"5 · Expert","level6":"6 · Grand Maître","evalDeep":"Profond","evalFast":"Rapide","evalModeOff":"Normal","evalModePrefer":"!! Coups brillants","evalModeActive":"◇ Préparation","evalModeRomantic":"⚠ Risqué","wallHoriz":"Mur horiz.","wallVert":"Mur vert.","setupWallH":"Mur horiz.","setupWallV":"Mur vert.","playerW":"Premier (→ 9)","turnW":"Au premier de jouer","turnB":"Au second de jouer","sideFirst":"Premier","newGame":"Nouvelle","modeAi":"Contre IA","badgeAi":"Contre IA","evalBest":"Meilleur coup: {move}","evalOppNote":"Estimation · Contre niveau {lv}","evalPaths":"Chemins les plus courts — Premier: {w} · Second: {b}"},
+  "de": {"undo":"Zurück","forward":"Vor","swapSides":"Tauschen","evaluate":"Bewerten","noMovesYet":"Noch keine Züge","moveHistory":"Zugliste","level1":"1 · Anfänger","level2":"2 · Leicht","level3":"3 · Mittel","level4":"4 · Stark","level5":"5 · Experte","level6":"6 · Großmeister","evalDeep":"Tief","evalFast":"Schnell","evalModeOff":"Normal","evalModePrefer":"!! Glanzzüge","evalModeActive":"◇ Vorbereiten","evalModeRomantic":"⚠ Risiko","wallHoriz":"Querwand","wallVert":"Längswand","setupWallH":"Querwand","setupWallV":"Längswand","playerW":"Spieler 1 (→ 9)","playerB":"Spieler 2 (→ 1)","turnW":"Spieler 1 am Zug","turnB":"Spieler 2 am Zug","sideFirst":"Spieler 1","sideSecond":"Spieler 2","modes":"Modi","newGame":"Neu","modeAi":"Gegen KI","badgeAi":"Gegen KI","evalBest":"Bester Zug: {move}","evalOppNote":"Prognose · Gegen Stufe {lv}","evalPaths":"Kürzeste Wege — Spieler 1: {w} · Spieler 2: {b}"},
+  "it": {"undo":"Annulla","forward":"Avanti","swapSides":"Scambia","evaluate":"Valuta","noMovesYet":"Nessuna mossa","moveHistory":"Cronologia","level1":"1 · Principiante","level2":"2 · Facile","level3":"3 · Medio","level4":"4 · Avanzato","level5":"5 · Esperto","level6":"6 · Grande Maestro","evalDeep":"Profondo","evalFast":"Veloce","evalModeOff":"Normale","evalModePrefer":"!! Mosse brillanti","evalModeActive":"◇ Preparazione","evalModeRomantic":"⚠ Rischio","wallHoriz":"Muro orizz.","wallVert":"Muro vert.","setupWallH":"Muro orizz.","setupWallV":"Muro vert.","playerW":"Primo (→ 9)","playerB":"Secondo (→ 1)","turnW":"Tocca al primo","turnB":"Tocca al secondo","sideFirst":"Primo","sideSecond":"Secondo","modes":"Modalità","newGame":"Nuova","modeAi":"Contro IA","badgeAi":"Contro IA","evalBest":"Mossa migliore: {move}","evalOppNote":"Stima · Contro livello {lv}","evalPaths":"Percorsi minimi — Primo: {w} · Secondo: {b}"},
+  "ru": {"undo":"Отмена","forward":"Вперёд","swapSides":"Смена","evaluate":"Оценка","noMovesYet":"Ходов пока нет","moveHistory":"История ходов","level1":"1 · Новичок","level2":"2 · Легко","level3":"3 · Средне","level4":"4 · Сильно","level5":"5 · Эксперт","level6":"6 · Гроссмейстер","evalDeep":"Глубоко","evalFast":"Быстро","evalModeOff":"Обычно","evalModePrefer":"!! Блестящие ходы","evalModeActive":"◇ Подготовка","evalModeRomantic":"⚠ Риск","wallHoriz":"Гориз. стена","wallVert":"Верт. стена","setupWallH":"Гориз. стена","setupWallV":"Верт. стена","playerW":"Первый (→ 9)","playerB":"Второй (→ 1)","turnW":"Ход первого","turnB":"Ход второго","sideFirst":"Первый","sideSecond":"Второй","modes":"Режимы","newGame":"Новая","modeAi":"Против ИИ","badgeAi":"Против ИИ","evalBest":"Лучший ход: {move}","evalOppNote":"Прогноз · Уровень соперника {lv}","evalPaths":"Кратчайшие пути — Первый: {w} · Второй: {b}"},
+  "tr": {"undo":"Geri al","forward":"İleri","swapSides":"Değiş","evaluate":"Analiz","noMovesYet":"Henüz hamle yok","moveHistory":"Hamleler","level1":"1 · Başlangıç","level2":"2 · Kolay","level3":"3 · Orta","level4":"4 · İleri","level5":"5 · Uzman","level6":"6 · Büyükusta","evalDeep":"Derin","evalFast":"Hızlı","evalModeOff":"Normal","evalModePrefer":"!! Parlak hamle","evalModeActive":"◇ Hazırlık","evalModeRomantic":"⚠ Riskli","wallHoriz":"Yatay duvar","wallVert":"Dikey duvar","setupWallH":"Yatay duvar","setupWallV":"Dikey duvar","playerW":"Birinci (→ 9)","playerB":"İkinci (→ 1)","turnW":"Sıra birincide","turnB":"Sıra ikincide","sideFirst":"Birinci","sideSecond":"İkinci","modes":"Modlar","newGame":"Yeni oyun","modeAi":"Bilgisayara karşı","badgeAi":"Bilgisayara karşı","evalBest":"En iyi hamle: {move}","evalOppNote":"Tahmin · Rakip seviyesi {lv}","evalPaths":"En kısa yollar — Birinci: {w} · İkinci: {b}"},
+  "ar": {"undo":"تراجع","forward":"تقدّم","swapSides":"تبديل","evaluate":"تقييم","noMovesYet":"لا نقلات بعد","moveHistory":"سجل النقلات","level1":"1 · مبتدئ","level2":"2 · سهل","level3":"3 · متوسط","level4":"4 · متقدم","level5":"5 · خبير","level6":"6 · أستاذ كبير","evalDeep":"عميق","evalFast":"سريع","evalModeOff":"عادي","evalModePrefer":"!! تفضيل الإبداع","evalModeActive":"◇ تمهيد هجومي","evalModeRomantic":"⚠ مغامرة","wallHoriz":"جدار أفقي","wallVert":"جدار رأسي","setupWallH":"جدار أفقي","setupWallV":"جدار رأسي","playerW":"الأول (→ 9)","playerB":"الثاني (→ 1)","turnW":"دور الأول","turnB":"دور الثاني","sideFirst":"الأول","sideSecond":"الثاني","modes":"الأوضاع","newGame":"جديدة","modeAi":"ضد الحاسوب","badgeAi":"ضد الحاسوب","evalBest":"أفضل نقلة: {move}","evalOppNote":"التوقع · ضد المستوى {lv}","evalPaths":"أقصر المسارات — الأول: {w} · الثاني: {b}"},
+  "hi": {"undo":"पूर्ववत","forward":"आगे","swapSides":"बदलें","evaluate":"मूल्यांकन","noMovesYet":"अभी कोई चाल नहीं","moveHistory":"चालों का इतिहास","level1":"1 · शुरुआती","level2":"2 · आसान","level3":"3 · मध्यम","level4":"4 · उन्नत","level5":"5 · विशेषज्ञ","level6":"6 · ग्रैंडमास्टर","evalDeep":"गहरा","evalFast":"तेज़","evalModeOff":"सामान्य","evalModePrefer":"!! शानदार चालें","evalModeActive":"◇ तैयारी","evalModeRomantic":"⚠ जोखिम","wallHoriz":"आड़ी दीवार","wallVert":"खड़ी दीवार","setupWallH":"आड़ी दीवार","setupWallV":"खड़ी दीवार","playerW":"पहला (→ 9)","playerB":"दूसरा (→ 1)","turnW":"पहले की बारी","turnB":"दूसरे की बारी","sideFirst":"पहला","sideSecond":"दूसरा","modes":"मोड","newGame":"नया खेल","modeAi":"कंप्यूटर से","badgeAi":"कंप्यूटर से","evalBest":"सर्वश्रेष्ठ चाल: {move}","evalOppNote":"अनुमान · विरोधी स्तर {lv}","evalPaths":"सबसे छोटे रास्ते — पहला: {w} · दूसरा: {b}"},
+  "bn": {"undo":"ফিরুন","forward":"এগিয়ে","swapSides":"বদল","evaluate":"বিশ্লেষণ","noMovesYet":"এখনও চাল নেই","moveHistory":"চালের তালিকা","level1":"1 · নতুন","level2":"2 · সহজ","level3":"3 · মাঝারি","level4":"4 · উন্নত","level5":"5 · বিশেষজ্ঞ","level6":"6 · গ্র্যান্ডমাস্টার","evalDeep":"গভীর","evalFast":"দ্রুত","evalModeOff":"সাধারণ","evalModePrefer":"!! চমৎকার চাল","evalModeActive":"◇ প্রস্তুতি","evalModeRomantic":"⚠ ঝুঁকি","wallHoriz":"আড়াআড়ি দেয়াল","wallVert":"লম্বা দেয়াল","setupWallH":"আড়াআড়ি দেয়াল","setupWallV":"লম্বা দেয়াল","playerW":"প্রথম (→ 9)","playerB":"দ্বিতীয় (→ 1)","turnW":"প্রথমের পালা","turnB":"দ্বিতীয়ের পালা","sideFirst":"প্রথম","sideSecond":"দ্বিতীয়","modes":"মোড","newGame":"নতুন খেলা","modeAi":"কম্পিউটারের বিরুদ্ধে","badgeAi":"কম্পিউটারের বিরুদ্ধে","evalBest":"সেরা চাল: {move}","evalOppNote":"অনুমান · প্রতিপক্ষের স্তর {lv}","evalPaths":"সংক্ষিপ্ততম পথ — প্রথম: {w} · দ্বিতীয়: {b}"},
+  "id": {"undo":"Urungkan","forward":"Maju","swapSides":"Tukar","evaluate":"Evaluasi","noMovesYet":"Belum ada langkah","moveHistory":"Riwayat","level1":"1 · Pemula","level2":"2 · Mudah","level3":"3 · Sedang","level4":"4 · Lanjut","level5":"5 · Ahli","level6":"6 · Grandmaster","evalDeep":"Dalam","evalFast":"Cepat","evalModeOff":"Normal","evalModePrefer":"!! Utamakan brilian","evalModeActive":"◇ Persiapan","evalModeRomantic":"⚠ Berisiko","wallHoriz":"Dinding datar","wallVert":"Dinding tegak","setupWallH":"Dinding datar","setupWallV":"Dinding tegak","playerW":"Pertama (→ 9)","playerB":"Kedua (→ 1)","turnW":"Giliran pertama","turnB":"Giliran kedua","sideFirst":"Pertama","sideSecond":"Kedua","modes":"Mode","newGame":"Baru","modeAi":"Lawan komputer","badgeAi":"Lawan komputer","evalBest":"Terbaik: {move}","evalOppNote":"Perkiraan · Lawan tingkat {lv}","evalPaths":"Jalur terpendek — Pertama: {w} · Kedua: {b}"},
+  "vi": {"undo":"Đi lại","forward":"Tiến","swapSides":"Đổi bên","evaluate":"Đánh giá","noMovesYet":"Chưa có nước đi","moveHistory":"Lịch sử","level1":"1 · Nhập môn","level2":"2 · Dễ","level3":"3 · Trung bình","level4":"4 · Nâng cao","level5":"5 · Chuyên gia","level6":"6 · Đại kiện tướng","evalDeep":"Sâu","evalFast":"Nhanh","evalModeOff":"Chuẩn","evalModePrefer":"!! Ưu tiên nước hay","evalModeActive":"◇ Chuẩn bị","evalModeRomantic":"⚠ Mạo hiểm","wallHoriz":"Tường ngang","wallVert":"Tường dọc","setupWallH":"Tường ngang","setupWallV":"Tường dọc","playerW":"Đi trước (→ 9)","playerB":"Đi sau (→ 1)","turnW":"Lượt bên đi trước","turnB":"Lượt bên đi sau","sideFirst":"Đi trước","sideSecond":"Đi sau","modes":"Chế độ","newGame":"Ván mới","modeAi":"Đấu với máy","badgeAi":"Đấu với máy","evalBest":"Nước tốt nhất: {move}","evalOppNote":"Dự đoán · Đối thủ cấp {lv}","evalPaths":"Đường ngắn nhất — Đi trước: {w} · Đi sau: {b}"},
+  "th": {"undo":"ย้อนกลับ","forward":"เดินหน้า","swapSides":"สลับฝั่ง","evaluate":"ประเมิน","noMovesYet":"ยังไม่มีการเดิน","moveHistory":"ประวัติการเดิน","level1":"1 · มือใหม่","level2":"2 · ง่าย","level3":"3 · ปานกลาง","level4":"4 · ขั้นสูง","level5":"5 · ผู้เชี่ยวชาญ","level6":"6 · แกรนด์มาสเตอร์","evalDeep":"ลึก","evalFast":"เร็ว","evalModeOff":"ปกติ","evalModePrefer":"!! เน้นตาเด็ด","evalModeActive":"◇ วางแผนรุก","evalModeRomantic":"⚠ เสี่ยง","wallHoriz":"กำแพงนอน","wallVert":"กำแพงตั้ง","setupWallH":"กำแพงนอน","setupWallV":"กำแพงตั้ง","playerW":"ฝ่ายแรก (→ 9)","playerB":"ฝ่ายสอง (→ 1)","turnW":"ตาฝ่ายแรก","turnB":"ตาฝ่ายสอง","sideFirst":"ฝ่ายแรก","sideSecond":"ฝ่ายสอง","modes":"โหมด","newGame":"เริ่มใหม่","modeAi":"แข่งกับคอม","badgeAi":"แข่งกับคอม","evalBest":"ตาที่ดีที่สุด: {move}","evalOppNote":"คาดการณ์ · คู่แข่งระดับ {lv}","evalPaths":"เส้นทางสั้นที่สุด — ฝ่ายแรก: {w} · ฝ่ายสอง: {b}"}
+})) Object.assign(messages[lang], labels);
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { messages, detectLanguage };
@@ -9587,6 +9606,7 @@ if (typeof module !== 'undefined' && module.exports) {
   }
   let resignConfirmUntil = 0;
 
+  let entryLang = null;
   const state = {
     lang: 'auto',
     resolvedLang: 'en',
@@ -9905,7 +9925,9 @@ if (typeof module !== 'undefined' && module.exports) {
 
   // Language & i18n
   function applyLanguage() {
-    if (state.lang === 'auto') {
+    if (entryLang) {
+      state.resolvedLang = entryLang;
+    } else if (state.lang === 'auto') {
       state.resolvedLang = detectLanguage(navigator.languages || [navigator.language || 'en'], navigator.language);
     } else if (messages[state.lang]) {
       state.resolvedLang = state.lang;
@@ -9935,7 +9957,7 @@ if (typeof module !== 'undefined' && module.exports) {
         opt.textContent = dict.name || code;
         langSel.appendChild(opt);
       }
-      langSel.value = state.lang;
+      langSel.value = entryLang || state.lang;
     }
 
     // Populate curated brilliant setups & sync brilliant controls
@@ -11318,6 +11340,7 @@ if (typeof module !== 'undefined' && module.exports) {
   // Event bindings
   function bindEvents() {
     $('language').addEventListener('change', ev => {
+      entryLang = null;
       state.lang = ev.target.value;
       savePreferences();
       applyLanguage();
@@ -11768,6 +11791,7 @@ if (typeof module !== 'undefined' && module.exports) {
     // Error recovery escape hatch buttons (safe for fixed offline HTML)
     $('errResetBtn').addEventListener('click', () => {
       clearSavedPreferences();
+      entryLang = null;
       state.lang = 'auto';
       state.theme = 'wood';
       state.level = 4;
@@ -11827,7 +11851,7 @@ if (typeof module !== 'undefined' && module.exports) {
     applyBgTheme(state.bgTheme, state.bgCustom);
     const params = new URLSearchParams(location.search);
     const qLang = params.get('lang');
-    if (qLang && messages[qLang]) state.lang = qLang;
+    if (qLang && Object.hasOwn(messages, qLang)) entryLang = qLang;
 
     bindEvents();
     applyLanguage();
