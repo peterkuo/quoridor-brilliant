@@ -211,7 +211,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "bgThemeLabel": "護眼背景配色",
@@ -423,7 +424,8 @@ const messages = {
     "sparringHintStage3": "!! 解答：試試走 {move}！",
     "setupPresetPlaceholder": "— 精選 !! 妙手封牆起手 —",
     "studyJumpBrilliant": "!! 跳到妙手",
-    "catBrilliant": "!! 妙手"
+    "catBrilliant": "!! 妙手",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "bgThemeLabel": "护眼背景配色",
@@ -635,7 +637,8 @@ const messages = {
     "sparringHintStage3": "!! 解答：试试走 {move}！",
     "setupPresetPlaceholder": "— 精选 !! 妙手封墙起手 —",
     "studyJumpBrilliant": "!! 跳到妙手",
-    "catBrilliant": "!! 妙手"
+    "catBrilliant": "!! 妙手",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "bgThemeLabel": "背景テーマ",
@@ -847,7 +850,8 @@ const messages = {
     "sparringHintStage3": "!! 答え：{move} を試してみましょう！",
     "setupPresetPlaceholder": "— 厳選 !! 妙手トラップ局面 —",
     "studyJumpBrilliant": "!! 妙手へ",
-    "catBrilliant": "!! 妙手"
+    "catBrilliant": "!! 妙手",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "bgThemeLabel": "배경 색상",
@@ -1059,7 +1063,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "bgThemeLabel": "Fondo de página",
@@ -1271,7 +1276,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "bgThemeLabel": "Fundo da página",
@@ -1483,7 +1489,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "bgThemeLabel": "Fond de page",
@@ -1695,7 +1702,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "bgThemeLabel": "Seitenhintergrund",
@@ -1907,7 +1915,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "bgThemeLabel": "Sfondo pagina",
@@ -2119,7 +2128,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "bgThemeLabel": "Фон страницы",
@@ -2331,7 +2341,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "bgThemeLabel": "Sayfa arka planı",
@@ -2543,7 +2554,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "bgThemeLabel": "خلفية الصفحة",
@@ -2755,7 +2767,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "bgThemeLabel": "पृष्ठ पृष्ठभूमि",
@@ -2967,7 +2980,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "bgThemeLabel": "পৃষ্ঠার পটভূমি",
@@ -3179,7 +3193,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "bgThemeLabel": "Latar halaman",
@@ -3391,7 +3406,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "bgThemeLabel": "Nền trang",
@@ -3603,7 +3619,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "bgThemeLabel": "สีพื้นหลังหน้า",
@@ -3815,7 +3832,8 @@ const messages = {
     "sparringHintStage3": "!! Answer: Try {move}!",
     "setupPresetPlaceholder": "— Curated !! Brilliant Wall Traps —",
     "studyJumpBrilliant": "!! Jump",
-    "catBrilliant": "!! Brilliant"
+    "catBrilliant": "!! Brilliant",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
